@@ -23,7 +23,7 @@ Only you move cards to Ready to build and to Done. The flow follows Anthropic's 
 
 | Skill | Start with | What it does |
 |---|---|---|
-| `setup` | `/simple-agentic-agile-flow:setup` | Creates the board (GitHub Projects or Notion), the Board section in `CLAUDE.md`, and optionally a pre-push hook for your checks. No staging yet? It proposes a private staging repo on GitHub Pages, with approval before going live. |
+| `setup` | `/simple-agentic-agile-flow:setup` | Creates the board (GitHub Projects or Notion), the Board section in `CLAUDE.md`, and optionally a pre-push hook for your checks. No staging yet? It proposes a private staging repo on GitHub Pages, with approval before going live. Coming from a free prototype? It harvests what you learned into a card to grill, and builds anew instead of on the prototype. |
 | `grill` | "grill <card>", "grill the inbox", or a new idea | Asks you questions in rounds, each with a recommended answer, until the card is a spec, and ends with testable acceptance criteria ("Done when") for you to check. On your go it moves to Specified. Open GitHub issues are a second inbox; whoever filed one sees the progress in the issue. |
 | `build` | "build" | Builds every card in Ready to build, top to bottom: the acceptance criteria become tests first, then the code until they pass, a fresh reviewer checks each criterion, push, card to On staging. It never changes a criterion's test to make it pass. Skips a card that waits on a choice from you. |
 

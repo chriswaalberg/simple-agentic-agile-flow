@@ -68,6 +68,15 @@ This project uses simple-agentic-agile-flow (skills `grill` and `build`). The bo
 - Checks: <commands>; <the pre-push hook and how to install it, if any>. Staging: <how a push gets there, the URL, how the version shows>. <Straight: committing and pushing to staging never needs asking. | PR: each card is a branch and a pull request; <name> merges it, which puts it on staging.> Production is <name>'s approval.
 ```
 
-## 6. Finish
+## 6. Coming from a prototype
 
-Show the board link, the staging URL and the section, and offer to put the first idea in the Inbox. Open issues stay where they are: they are the second inbox. If the project had a backlog elsewhere (`PLAN.md`, `TODO.md`, another board), offer to move its open items as Inbox cards; move nothing without a yes.
+Often the project started as a free prototype: no spec, no tests, built to find out what the user wants. The prototype is what you learned from, not the foundation to build on.
+
+1. Read the prototype and write a short harvest for the user: what it does, what worked, what didn't, and which ideas look worth keeping. Ask what they learned from playing with it; that counts most.
+2. Put the harvest as one card in the Inbox, titled after the product, with the prototype as Source. `grill` takes it from there, and its spec is written from what was learned, not from the prototype's code.
+3. While grilling, keeping a piece of the prototype is a decision like any other, with its reason: "keep the level generator as is, it works and is tested by playing". Everything not kept is built again, clean, against the criteria.
+4. Leave the prototype where `build` can read it but won't build on it: a `prototype/` folder or a tag on the last prototype commit, whichever the user prefers.
+
+## 7. Finish
+
+Show the board link, the staging URL and the section, and offer to put the first idea in the Inbox (or the harvest card, after a prototype). Open issues stay where they are: they are the second inbox. If the project had a backlog elsewhere (`PLAN.md`, `TODO.md`, another board), offer to move its open items as Inbox cards; move nothing without a yes.
