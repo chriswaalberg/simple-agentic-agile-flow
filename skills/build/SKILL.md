@@ -16,9 +16,10 @@ On "Keep building": a card that waits on the user does not end your turn. Park i
 For each card:
 
 1. Move it to In progress as soon as you write code for it, with a line at the top saying where it stands; keep that line current. Tell the user in a few plain sentences what you are building and why.
-2. If it has state or timing, write down three to five edge cases first (repeat, restart, empty list, at the same time) and cover them in the tests.
-3. Build it with tests and show the proof the card asks for: the command and its output, or for something visible, `/verify` with its screenshot. Say "built" or "tested" only after every check the proof names has run green.
-4. Review with `/code-review` (one review may cover several small cards); for a large diff also `/simplify`.
+2. Tests first. Turn each criterion under "Done when" into a test before writing the code, run them and see them fail. A criterion only a person can judge by looking gets a `/verify` screenshot instead, named after the criterion. If it has state or timing, add three to five edge cases the criteria don't cover yet (repeat, restart, empty list, at the same time).
+3. Build until every test is green and show the check the card names: the command and its output, or `/verify` with its screenshot. Say "built" or "tested" only after every criterion has been checked green.
+   The criteria are the user's, not yours: never change, weaken, skip or delete a criterion's test to get it green. If a criterion looks wrong or can't be met, stop on that card and ask the user, with what you found.
+4. Review with a fresh pair of eyes: a subagent that didn't build it gets only the card and the diff, and checks the result against each criterion, one line per criterion: met or not, and how it checked. Then `/code-review` (one review may cover several small cards); for a large diff also `/simplify`. A criterion that is not met goes back to step 3.
 5. Commit, run the project's checks and push, without asking (or open a pull request, when the Board section asks for one per card; the card then goes to On staging once it is merged): the user's go on the card covers it, and the user approves on staging. In one update: card to On staging with the version, its tasks ticked, and a note of what is still open; for a card that is an issue, also the comment the Board section asks for.
 
 Stop on a card and ask the user when a taste choice is still open, when it brings something new to look at (a design, an image, an animation) that the user hasn't seen, after two failed attempts, or before anything irreversible or paid. The other cards go on.
@@ -27,4 +28,4 @@ A bug in what you just built: fix it right away, no card. Something you find out
 
 When you ask the user something, name the card by its full title and say in one sentence what the question is about.
 
-At the end, one line per card: the version, the proof, and what is still open.
+At the end, one line per card: the version, how many criteria are met, and what is still open.

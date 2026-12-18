@@ -45,8 +45,9 @@ Write the result as the card, in plain language that someone who doesn't know th
 ## Tasks
 - [ ] <one checkbox per piece of work>
 
-## Proof
-<One line: how we will see it works. A command and what it should print, or a screenshot of what.>
+## Done when
+1. <situation> → <what you see or what happens>
+<How we check it: the test command, or a screenshot of what.>
 
 ## Source
 <Where the idea came from.>
@@ -55,4 +56,13 @@ Write the result as the card, in plain language that someone who doesn't know th
 <Optional: technical pointers, files, pitfalls.>
 ```
 
-Show it and ask for go. On go: put it on the card, label it Grilled and move it to Specified; for an issue, also post the comment the Board section asks for. Don't build.
+## Done when
+
+Write the acceptance criteria last, from the decisions. They are the contract: `build` turns each one into a test before writing code, and the review checks the result against them.
+
+- Three to eight criteria, numbered, each as **situation → result**: "Save with an empty name → an error under the name field, nothing is saved."
+- Each one observable by a user or a test. Concrete values, not "works well" or "is fast": "the board shows within 1 second".
+- Cover the edge cases the decisions touch (empty, repeat, restart, at the same time), not only the happy path.
+- Nothing in them that isn't in the decisions. A criterion that needs a new decision goes back into a round.
+
+Show the card with the criteria and ask for go, and ask explicitly whether the criteria are what the user means: they are what "done" will be measured against. On go: put it on the card, label it Grilled and move it to Specified; for an issue, also post the comment the Board section asks for. Don't build.
